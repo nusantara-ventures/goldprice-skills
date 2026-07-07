@@ -34,7 +34,9 @@ while True:
         if last is not None and (last < THRESHOLD <= price or last > THRESHOLD >= price):
             notify(f"gold crossed {THRESHOLD}: {price}")
         last = price
-    time.sleep(300)  # 5 min; well inside 30/min and the monthly quota
+    time.sleep(300)  # 5 min: inside the 30/min rate limit. But continuous
+                     # 5-min polling is ~8.6k/mo — over Free's 1k/mo. On Free,
+                     # run only during your alert window; ~hourly fits 1k/mo.
 ```
 
 ## Divergence alerts (no key)
