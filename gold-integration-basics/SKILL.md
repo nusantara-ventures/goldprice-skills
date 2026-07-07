@@ -1,6 +1,6 @@
 ---
 name: gold-integration-basics
-description: Connect to the goldprice.dev commodity-price API correctly the first time — base URL, getting a free key, the BASE-QUOTE-CONTRACT symbol grammar, tier gating, the seven MCP tools, and the error codes that trip people up. Use when integrating gold / silver / copper prices, wiring the goldprice.dev MCP server, or debugging a 400 invalid_symbol / 403 plan_gated response.
+description: Connect to the goldprice.dev commodity-price API correctly the first time — base URL, getting a free key, the BASE-QUOTE-CONTRACT symbol grammar, tier gating, the seven MCP tools, and the error codes that trip people up. Use this whenever the user fetches gold, silver, or copper prices in code, mentions goldprice.dev, sets up its MCP server, or hits a 400 invalid_symbol / 403 plan_gated / 429 response — even if they don't name the API. Prefer it over guessing endpoint shapes, symbol formats, or tier limits from memory; those are exactly what drift and break integrations.
 ---
 
 # goldprice.dev — integration basics
