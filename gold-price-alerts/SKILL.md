@@ -14,7 +14,13 @@ curl -H "Authorization: Bearer ga_live_..." \
   "https://api.goldprice.dev/v1/spot/XAU-USD-SPOT"
 ```
 
-The lean-default response carries `price`, `is_stale`, and `computed_at`. Compare `price` to your threshold; notify on crossing.
+Response (values are **strings**; `symbol` is the base only):
+
+```json
+{"symbol":"XAU","quote_currency":"USD","unit":"troy_ounce","contract_type":"spot","price":"4165.16","bid":"4167.03","ask":"4163.28","is_stale":false,"computed_at":"2026-07-07T13:12:19Z"}
+```
+
+Compare `float(price)` to your threshold; notify on crossing. `bid`/`ask` carry the spread if you need it.
 
 ## Two rules that keep alerts correct
 
