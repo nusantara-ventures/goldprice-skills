@@ -8,7 +8,7 @@ Each skill is one self-contained `SKILL.md`. Most work **with no API key** or on
 
 | Skill | Job it does | Key needed? |
 |---|---|---|
-| [`gold-integration-basics`](gold-integration-basics/SKILL.md) | Connect correctly — base URL, free key, `BASE-QUOTE-CONTRACT` symbol grammar, tiers, the 7 MCP tools, error codes | free |
+| [`gold-integration-basics`](gold-integration-basics/SKILL.md) | Connect correctly — base URL, free key, `BASE-QUOTE-CONTRACT` symbol grammar, tiers, the 9 MCP tools, error codes | free |
 | [`gold-retail-conversion`](gold-retail-conversion/SKILL.md) | Per-gram price by karat (24k…10k) + weight↔currency conversion for jewelry/retail | **none** |
 | [`gold-price-alerts`](gold-price-alerts/SKILL.md) | A threshold alert / monitor bot that stays inside the free rate limit + quota | free |
 | [`gold-historical-charting`](gold-historical-charting/SKILL.md) | Pull daily OHLC and build a chart or backtest, respecting the per-tier history window | free |

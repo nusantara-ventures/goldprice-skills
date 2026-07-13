@@ -25,7 +25,7 @@ Compare `float(price)` to your threshold; notify on crossing. `bid`/`ask` carry 
 ## Two rules that keep alerts correct
 
 1. **Respect `is_stale`.** Never fire (or clear) an alert on a row where `is_stale` is `true` — you'd alert on a frozen price. For provenance, add `?include=sources` to see each source's own `is_stale`, `fetched_at`, and `source_timestamp`.
-2. **Budget your polls against the quota.** 1,000/mo ≈ one poll every ~43 min if run continuously. Poll only during the hours you care about, cache the last value, and dedupe repeat notifications. Basic ($10) raises this to 20k/mo, Pro ($30) to 100k/mo when you need tight cadence.
+2. **Budget your polls against the quota.** 1,000/mo ≈ one poll every ~43 min if run continuously. Poll only during the hours you care about, cache the last value, and dedupe repeat notifications. Physical ($10) raises this to 20k/mo, Pro ($30) to 100k/mo when you need tight cadence.
 
 ## Sketch
 
@@ -57,4 +57,4 @@ Anonymous returns a count; authenticated returns per-symbol detail (tier-filtere
 
 ## When to upgrade
 
-Higher poll cadence → Basic/Pro quota. Silver/copper alerts (`XAG`/`HG`) → Pro. Sub-second reaction → Realtime ($80) WebSocket stream instead of polling (see the realtime docs at https://goldprice.dev/docs/stream).
+Higher poll cadence → Physical/Pro quota. Silver/copper alerts (`XAG`/`HG`) → Pro. Sub-second reaction → Realtime Pro ($80) WebSocket stream instead of polling (see the realtime docs at https://goldprice.dev/docs/stream).

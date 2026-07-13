@@ -1,6 +1,6 @@
 ---
 name: gold-historical-charting
-description: Pull historical gold (or silver/copper) OHLC bars from goldprice.dev and build a price chart or backtest — knowing the per-tier history window (Free 30 days, Basic 1 year, Pro full back to 1996). Use this whenever the user builds a gold (or silver/copper) price chart, a historical time series, an OHLC view, or a backtest — even if they don't mention goldprice.dev or how far back the data goes. Reach for it before hand-rolling a history fetch or assuming the available date range; the per-tier window is the thing people get wrong.
+description: Pull historical gold (or silver/copper) OHLC bars from goldprice.dev and build a price chart or backtest — knowing the per-tier history window (Free 30 days, Physical 1 year, Pro full back to 1996). Use this whenever the user builds a gold (or silver/copper) price chart, a historical time series, an OHLC view, or a backtest — even if they don't mention goldprice.dev or how far back the data goes. Reach for it before hand-rolling a history fetch or assuming the available date range; the per-tier window is the thing people get wrong.
 ---
 
 # goldprice.dev — historical + charting
@@ -32,7 +32,7 @@ MCP equivalent: `get_historical(symbol, from_date, to_date, limit)`.
 | Tier | Window | Notes |
 |---|---|---|
 | Free | last 30 days | enough to prove a chart |
-| Basic ($10) | last 1 year (rolling) | |
+| Physical ($10) | last 1 year (rolling) | |
 | Pro ($30) | full | XAU **daily to 1996** (30 years); intraday bars from 2006 |
 
 Request a `from` older than your tier allows and the API returns a `plan_gated` **error** (not a truncated series) — clamp `from` to the tier window, or catch the error and prompt an upgrade:
@@ -47,4 +47,4 @@ There is no server-side CSV/download endpoint. Read `series[]`, **reverse it** i
 
 ## When to upgrade
 
-Deeper than 30 days → Basic (1yr) or Pro (30yr). Silver/copper history (`XAG-USD-SPOT`, `HG-USD-FUTURES`) → Pro. Backtesting across decades → Pro's full 1996+ daily.
+Deeper than 30 days → Physical (1yr) or Pro (30yr). Silver/copper history (`XAG-USD-SPOT`, `HG-USD-FUTURES`) → Pro. Backtesting across decades → Pro's full 1996+ daily.
